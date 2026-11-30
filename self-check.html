@@ -83,7 +83,7 @@ body{background:var(--wool);color:var(--ink);font-family:var(--sans);font-size:1
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <style id="lbcss">
-/* 2026-11-22 分行（凱菲：「我要手机版的段落是对的」）：site/linebreak.py 在建置時把每個詞包成 .nb（不拆）、一小句包成 .cl（放不下整句換行），一個文字節點外面再包 .lb；父層寫給 span 的樣式（膠囊底色、display:block、字級…）一律不傳進來，看起來跟原本一樣 */
+/* 2026-11-26 分行（凱菲：「我要手机版的段落是对的」）：site/linebreak.py 在建置時把每個詞包成 .nb（不拆）、一小句包成 .cl（放不下整句換行），一個文字節點外面再包 .lb；父層寫給 span 的樣式（膠囊底色、display:block、字級…）一律不傳進來，看起來跟原本一樣 */
 .nb,.lb{display:inline!important;font:inherit!important;color:inherit!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0!important;letter-spacing:inherit!important;text-transform:inherit!important;transform:none!important;flex:0 1 auto!important;min-width:auto!important;max-width:none!important;width:auto!important;height:auto!important;overflow:visible!important;text-overflow:clip!important;position:static!important;opacity:1!important;vertical-align:baseline!important}
 .nb{white-space:nowrap!important}.lb{white-space:inherit!important}
 .cl{display:inline-block!important;max-width:100%!important;text-indent:0!important;font:inherit!important;color:inherit!important;background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;box-shadow:none!important;transform:none!important;vertical-align:baseline!important;white-space:normal!important;position:static!important;flex:0 1 auto!important;letter-spacing:inherit!important}
