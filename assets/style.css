@@ -738,6 +738,14 @@ li,td,th,dd,dt,figcaption,blockquote,small,.note{text-wrap:pretty}
 .kp{display:inline-block;max-width:100%;text-indent:0}
 td .kp,th .kp{white-space:nowrap;max-width:none}   /* 表格本來就能左右滑：括號整段放一行，欄寬跟著撐開，不在括號裡再斷 */
 
+/* 2026-12-02 凱菲選「A 官方按鈕」：Google 偏好來源（最愛）框，放在粉專框下面（build.py FAV_BOX）；頁尾一行深連結（FAV_FOOT） */
+.favbox{background:#F3E9D2;color:var(--ink);border-radius:var(--r-lg);padding:26px 32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center;margin-top:18px}
+.favbox b{font-family:var(--round);font-weight:400;font-size:20px;line-height:1.55;display:block}
+.favbox p{margin:6px 0 0;color:var(--ink-2)}
+.favbox .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;min-height:40px}
+.site-foot .favfoot a{color:var(--ink);text-decoration:underline}
+@media (max-width:640px){.favbox{grid-template-columns:1fr;padding:22px 20px}}
+
 /* 2026-11-26 分行（凱菲：「我要手机版的段落是对的」）：site/linebreak.py 在建置時把每個詞包成 .nb（不拆）、一小句包成 .cl（放不下整句換行），一個文字節點外面再包 .lb；父層寫給 span 的樣式（膠囊底色、display:block、字級…）一律不傳進來，看起來跟原本一樣 */
 .nb,.lb{display:inline!important;font:inherit!important;color:inherit!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0!important;letter-spacing:inherit!important;text-transform:inherit!important;transform:none!important;flex:0 1 auto!important;min-width:auto!important;max-width:none!important;width:auto!important;height:auto!important;overflow:visible!important;text-overflow:clip!important;position:static!important;opacity:1!important;vertical-align:baseline!important}
 .nb{white-space:nowrap!important}.lb{white-space:inherit!important}
