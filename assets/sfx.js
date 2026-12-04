@@ -30,4 +30,8 @@
   function paint(){b.textContent=on?"♪":"♪̸";b.style.opacity=on?1:.6}
   b.addEventListener("click",function(){on=!on;try{localStorage.setItem(KEY,on?"1":"0")}catch(e){}paint();if(on)play()});
   paint();document.body.appendChild(b);
+  /* 2026-12-04 凱菲：手機上浮動的 ♪ 會壓到內容按鈕 → 980px 以下搬進上方標題列、放在「選單」左邊；電腦版照舊在右下 */
+  var mq=window.matchMedia&&window.matchMedia("(max-width:980px)");
+  function place(){var m=document.querySelector(".site-head details.menu");if(mq&&mq.matches&&m){m.parentNode.insertBefore(b,m);b.classList.add("in-head")}else if(b.classList.contains("in-head")){document.body.appendChild(b);b.classList.remove("in-head")}}
+  place();if(mq){if(mq.addEventListener)mq.addEventListener("change",place);else if(mq.addListener)mq.addListener(place)}
 })();
