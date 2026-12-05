@@ -3,7 +3,8 @@
    不算：審稿頁（/review-）、粉專素材頁（/pack/）；看過審稿頁或開過 #dl-self 連結的瀏覽器（自己人）；自動化程式（navigator.webdriver、無頭瀏覽器、爬蟲）。
    不寫 cookie、不記 IP：只送「哪一頁、從哪裡來、手機或電腦、是不是這次造訪第一個算數的頁」，日期由伺服器記。
    自己人標記存在這個瀏覽器的 localStorage（dl_self），不會送出去；這次造訪的來源存 sessionStorage（關掉分頁就消失）。
-   掛號、粉專連結（go-worker /go/）：自己人與自動化程式點的，網址加 x=1，轉址後台就不計（同一套排除）。 */
+   掛號、粉專連結（go-worker /go/）：自己人與自動化程式點的，網址加 x=1，轉址後台就不計（同一套排除）。
+   2026-12-05 方案 A（site_config go_direct）：按鈕直連原網址，點擊用 sendBeacon 送 /t；自己人、自動化程式不送。 */
 (function () {
   try {
     var L = location, S = document.currentScript, EP = S && S.getAttribute("data-ep");
@@ -26,6 +27,18 @@
       }
       return;
     }
+    // 2026-12-05 方案 A：掛號、粉專按鈕直連原網址，點的時候在背景送一筆到 go-worker /t（不擋跳轉；自己人、自動化程式在上面就 return 了，不會送）
+    var TB = EP.replace(/\/v$/, "/t");
+    function goClick(e) {
+      if (e.type === "auxclick" && e.button !== 1) return;
+      var a = e.target && e.target.closest ? e.target.closest("a[data-go]") : null;
+      if (!a) return;
+      var u = TB + "?ev=" + encodeURIComponent(a.getAttribute("data-go")) + "&p=" + encodeURIComponent(a.getAttribute("data-p") || "") + "&at=" + encodeURIComponent(a.getAttribute("data-at") || "");
+      try { if (navigator.sendBeacon && navigator.sendBeacon(u)) return; } catch (x) {}
+      try { fetch(u, { method: "POST", mode: "no-cors", keepalive: true }); } catch (x) {}
+    }
+    document.addEventListener("click", goClick, true);
+    document.addEventListener("auxclick", goClick, true);
     // 從哪裡來
     var ref = document.referrer || "", rh = "";
     try { rh = ref ? new URL(ref).hostname.toLowerCase() : ""; } catch (e) {}
