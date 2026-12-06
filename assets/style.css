@@ -568,6 +568,8 @@ body{background-image:radial-gradient(rgba(35,65,61,.05) 1px,transparent 1.3px),
 .scpop b{display:block;color:var(--rose);font-weight:400;font-size:17px}
 .scpop button{flex:none;width:32px;height:32px;border:0;background:transparent;font-size:22px;color:var(--ink-2);cursor:pointer}
 @media(max-width:980px){.scpop{left:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+.scpop.up{bottom:calc(112px + env(safe-area-inset-bottom,0px))}   /* 2026-12-07 同頁有穩穩記浮動鈕（左下）時，小檢查貼紙疊到它上面 */
+@media(max-width:980px){.scpop.up{bottom:calc(172px + env(safe-area-inset-bottom,0px))}}
 @media print{.scpop,.sc-hero{display:none}}
 
 /* 11/18 電腦版「網路掛號」浮標：981px 以上手機底部列隱藏、1240px 以下頁首鈕隱藏，讀到一半要隨時按得到 */
