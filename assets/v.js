@@ -27,18 +27,51 @@
       }
       return;
     }
+    // 2026-12-09 統一追蹤派發（GA4 / Google Ads / Meta Pixel / Clarity）；自己人、審稿頁、爬蟲在上面已 return，不會送
+    function dlTrack(name, params) {
+      params = params || {};
+      try { if (typeof window.gtag === "function") window.gtag("event", name, params); } catch (x) {}
+      try {
+        if (typeof window.fbq === "function") {
+          if (name === "cta_booking") window.fbq("track", "Schedule", params);
+          else if (name === "cta_line") window.fbq("track", "Contact", params);
+          else window.fbq("trackCustom", name, params);
+        }
+      } catch (x) {}
+      try { if (typeof window.clarity === "function") window.clarity("event", name); } catch (x) {}
+    }
+    window.drlinTrack = dlTrack;
     // 2026-12-05 方案 A：掛號、粉專按鈕直連原網址，點的時候在背景送一筆到 go-worker /t（不擋跳轉；自己人、自動化程式在上面就 return 了，不會送）
     var TB = EP.replace(/\/v$/, "/t");
     function goClick(e) {
       if (e.type === "auxclick" && e.button !== 1) return;
       var a = e.target && e.target.closest ? e.target.closest("a[data-go]") : null;
       if (!a) return;
-      var u = TB + "?ev=" + encodeURIComponent(a.getAttribute("data-go")) + "&p=" + encodeURIComponent(a.getAttribute("data-p") || "") + "&at=" + encodeURIComponent(a.getAttribute("data-at") || "");
+      var ev = a.getAttribute("data-go") || "", pg = a.getAttribute("data-p") || "", at = a.getAttribute("data-at") || "";
+      dlTrack("cta_" + ev, { page: pg, spot: at });
+      if (ev !== "booking" && ev !== "fb") return;
+      var u = TB + "?ev=" + encodeURIComponent(ev) + "&p=" + encodeURIComponent(pg) + "&at=" + encodeURIComponent(at);
       try { if (navigator.sendBeacon && navigator.sendBeacon(u)) return; } catch (x) {}
       try { fetch(u, { method: "POST", mode: "no-cors", keepalive: true }); } catch (x) {}
     }
     document.addEventListener("click", goClick, true);
     document.addEventListener("auxclick", goClick, true);
+    // 衛教文章閱讀深度 75%（只送一次，供 GA4 / Meta / Clarity 建立高意圖再行銷受眾）
+    var postEl = document.querySelector("article.post");
+    if (postEl) {
+      var read75 = false;
+      function checkRead() {
+        if (read75) return;
+        var rect = postEl.getBoundingClientRect();
+        var done = rect.height > 200 ? (window.innerHeight - rect.top) / rect.height : 0;
+        if (done >= 0.75) {
+          read75 = true;
+          removeEventListener("scroll", checkRead, true);
+          dlTrack("article_read_75", { page: path });
+        }
+      }
+      addEventListener("scroll", checkRead, { capture: true, passive: true });
+    }
     // 從哪裡來
     var ref = document.referrer || "", rh = "";
     try { rh = ref ? new URL(ref).hostname.toLowerCase() : ""; } catch (e) {}

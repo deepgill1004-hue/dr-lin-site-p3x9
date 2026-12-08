@@ -1,0 +1,23 @@
+{
+  "name": "林柏霖醫師｜新竹馬偕心臟內科",
+  "short_name": "林柏霖醫師",
+  "description": "新竹馬偕紀念醫院心臟內科林柏霖醫師：心房顫動電燒、無導線節律器、心律不整白話衛教與門診資訊。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#dfe4d5",
+  "theme_color": "#23413d",
+  "lang": "zh-Hant-TW",
+  "icons": [
+    {
+      "src": "/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
