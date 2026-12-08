@@ -102,6 +102,9 @@ body{background:var(--wool);color:var(--ink);font-family:var(--sans);font-size:1
 .alist a>.lb:only-child{grid-column:1/-1}
 /* 參考文獻的長英文字、網址：放不下就斷開，不撐出框（原本就有 3～7px 超出） */
 .srcs li,.srcs a{overflow-wrap:anywhere}
+/* 2026-12-06 凱菲 iPhone「文字都跑到框外去了」：Safari 算格狀／彈性排版裡含 .cl 整句的最小寬度時，把相連的整句當成一條不能斷，格子被撐寬、整頁能左右滑（Chrome 不會）；含 .cl 的格子一律准縮到框寬（min-width 只對格狀／彈性排版的子項有作用） */
+:where(:has(.cl)){min-width:0}
+.answer{grid-template-columns:minmax(0,1fr)}
 </style><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="心跳怪怪的？1 分鐘小檢查｜林柏霖醫師"><meta name="twitter:description" content="心跳太慢、漏跳、亂跳或太快？回答 6 個問題，1 分鐘整理要不要馬上就醫、該不該掛心臟內科門診，最後給你一張看診小抄。新竹馬偕心臟內科林柏霖醫師的衛教小工具，不是診斷。"><meta name="twitter:image" content="https://drlinheart.tw/img/quiz/q_intro.jpg">
 </head>
 <body>
