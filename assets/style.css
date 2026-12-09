@@ -849,6 +849,30 @@ img[src*="s_edu."]{object-position:100% 48%}img[src*="s_leadless."]{object-posit
 .wwin-card .ww-btn:hover{filter:brightness(1.05)}
 .wwin-card small{display:block;margin-top:8px;font-size:13px;line-height:1.6;color:var(--ink-2)}
 @media(max-width:600px){.wwin-card{grid-template-columns:48px minmax(0,1fr);padding:14px}.wwin-card img{width:48px;height:48px}.wwin-card .ww-btn{display:flex;width:100%}}
+.wwhome .wwin-card{max-width:880px;margin:0 auto}
+/* 2026-12-09 凱菲：門診時間改「上午／下午／夜診」對齊的時間表，旁邊空位放穩穩記（build.py clinic_block 的 A／B 版） */
+.clinic2{align-items:start}
+.clinic2 .cright{display:grid;gap:14px}
+.ctab{width:100%;border-collapse:separate;border-spacing:6px;margin:-6px;font-family:var(--round)}
+.ctab th,.ctab td{background:rgba(246,243,236,.1);border-radius:14px;padding:12px 8px;text-align:center;vertical-align:middle}
+.ctab thead th{background:none;font-size:17px;padding:4px 8px;color:var(--wool)}
+.ctab thead td{background:none}
+.ctab tbody th{background:none;font-size:16px;color:#cfdcd7;padding:4px 6px;width:3.2em}
+.ctab td{font-size:17px;line-height:1.35;color:var(--wool)}
+.ctab td.off{background:rgba(246,243,236,.04);color:rgba(246,243,236,.35)}
+.wwmini{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 12px;align-items:center;background:#eef6ef;color:var(--ink);border-radius:18px;padding:12px 14px}
+.clinic2.vB .wwmini{margin-top:18px}
+.wwmini img{width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+.wwmini b{display:block;font-size:16.5px;line-height:1.4}
+.wwmini span{display:block;font-size:14px;line-height:1.55;color:var(--ink-2)}
+.wwmini .ww-btn{grid-column:1/-1;display:flex;justify-content:center;align-items:center;min-height:44px;margin-top:8px;border-radius:999px;background:#06c755;color:#fff;font-weight:700;text-decoration:none}
+@media(max-width:760px){.ctab td{font-size:15px;padding:10px 4px}.ctab thead th{font-size:15px}.ctab tbody th{font-size:14px;width:2.8em}}
+.ctab{min-width:0!important;max-width:none;table-layout:fixed}.clinic2>div{min-width:0}
+.ctab tr,.ctab tbody tr:nth-child(n){background:none!important}
+.ctab tbody tr:nth-child(n) th{background:none!important;color:#cfdcd7}
+.ctab tbody tr:nth-child(n) td{background:rgba(246,243,236,.1)!important;color:var(--wool)}
+.ctab tbody tr:nth-child(n) td.off{background:rgba(246,243,236,.04)!important;color:rgba(246,243,236,.35)}
+.ctab th,.ctab td{border:0!important}
 
 /* 2026-11-26 分行（凱菲：「我要手机版的段落是对的」）：site/linebreak.py 在建置時把每個詞包成 .nb（不拆）、一小句包成 .cl（放不下整句換行），一個文字節點外面再包 .lb；父層寫給 span 的樣式（膠囊底色、display:block、字級…）一律不傳進來，看起來跟原本一樣 */
 .nb,.lb{display:inline!important;font:inherit!important;color:inherit!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0!important;letter-spacing:inherit!important;text-transform:inherit!important;transform:none!important;flex:0 1 auto!important;min-width:auto!important;max-width:none!important;width:auto!important;height:auto!important;overflow:visible!important;text-overflow:clip!important;position:static!important;opacity:1!important;vertical-align:baseline!important}
