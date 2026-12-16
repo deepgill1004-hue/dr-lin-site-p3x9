@@ -799,6 +799,7 @@ img[src*="s_edu."]{object-position:100% 48%}img[src*="s_leadless."]{object-posit
 .wwf.vC summary{position:relative;padding:0;background:none;box-shadow:none}
 .wwf.vC summary img{width:62px;height:62px;box-shadow:0 0 0 3px #fff,0 10px 22px -8px rgba(0,0,0,.5)}
 .wwf.vC .wwf-l{position:absolute;left:52px;top:-14px;white-space:nowrap;padding:5px 10px;border-radius:14px 14px 14px 4px;background:#b8545a;color:#fff;font-size:13px;box-shadow:0 4px 10px -4px rgba(0,0,0,.35)}
+.wwf{transition:opacity .25s ease}.wwf.wwf-away{opacity:0;pointer-events:none;visibility:hidden}   /* 2026-12-16 首頁：碰到心臟急轉彎那一排就讓開 */
 .wwf[open] summary > .wwf-l::after{content:"　✕";font-weight:400;opacity:.75}
 .wwf-card{position:absolute;left:0;bottom:calc(100% + 12px);width:min(330px,calc(100vw - 28px));padding:16px 16px 12px;border-radius:22px;background:#fff9f6;box-shadow:0 14px 32px -12px rgba(35,65,61,.5),inset 0 0 0 2px rgba(35,65,61,.08)}
 .wwf-card b{display:block;font-size:17px;line-height:1.4}
