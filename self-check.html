@@ -299,14 +299,17 @@ a .lb,a .cl,a b,a strong{text-decoration:inherit;text-underline-offset:inherit}
       '<dt>其他情況</dt><dd>'+labs("clinic")+'</dd><dt>日期、時間</dt><dd><span class="blank"></span></dd>'+
       '<dt>當時脈搏</dt><dd><span class="blank"></span></dd></dl></div>'+
       '<button class="btn ghost" id="copy">複製小抄，存到手機備忘錄</button>'+
-      '<p class="soft"><a href="https://www.google.com/preferences/favorites?q=drlinheart.tw" target="_blank" rel="noopener">在 Google 把本站設成偏好來源</a><a href="https://www.facebook.com/drlinheart" target="_blank" rel="noopener">追蹤粉專「一千個傷心的理由」</a></p>'}
+      '<p class="soft"><a href="https://www.google.com/preferences/favorites?q=drlinheart.tw" target="_blank" rel="noopener">在 Google 把本站設成偏好來源</a><a href="https://www.facebook.com/drlinheart" target="_blank" rel="noopener">追蹤粉專「林柏霖醫師 一千個傷心的理由 Dr. Berlin」</a></p>'}
   var BRING='<div class="box"><h3>看診時也一起帶上</h3><ul><li>發作時用手機錄下的脈搏或心跳數，和日期、時間、持續多久。</li><li>舊的心電圖、24 小時心電圖、心臟超音波報告和正在吃的藥，醫師才不必重做檢查。</li></ul></div>';
   function trigBox(){
     if(!has("trig"))return "";
     var t='<div class="box"><h3>你勾的情況，常是心悸的誘因</h3><p>咖啡因、尼古丁、酒精、壓力與焦慮、運動、發燒，以及部分藥物，例如鼻塞用的解充血劑和減肥藥；睡不好、壓力大時，心悸也常變多。</p>';
     if(ans.trig.indexOf("stress")>=0)t+='<p>焦慮和壓力本來就會引起心悸，但不能因此就認定沒事。</p>';
     return t+'</div>'}
-  function readCard(){var r=READ[ans.feel||"unsure"];return '<a class="read" href="'+r[0]+'"><img src="'+r[1]+'" alt="'+r[2]+'" width="84" height="64"><span><small>想多了解這種感覺，可以看</small>'+r[2]+'</span></a>'}
+  var TESTS=["arrhythmia-tests.html","img/quiz/q_often.jpg","心電圖正常不等於沒有心律不整！4 個檢查怎麼選",
+      '心電圖正常不等於沒有<span style="white-space:nowrap">心律不整！</span><span style="white-space:nowrap">4 個檢查怎麼選</span>'];   // 第 4 格＝顯示用，「心律不整」不拆成兩行
+  function card(r,t){return '<a class="read" href="'+r[0]+'"><img src="'+r[1]+'" alt="'+r[2]+'" width="84" height="64"><span><small>'+t+'</small>'+(r[3]||r[2])+'</span></a>'}
+  function readCard(){return card(READ[ans.feel||"unsure"],"想多了解這種感覺，可以看")+card(TESTS,"想知道會做哪些檢查，可以看")}
   function result(kind){
     if(window.drlinTrack)window.drlinTrack("self_check_complete",{});   /* 2026-12-09 只記「做完了」，不送症狀與結果（健康資料不出網站） */
     var h="";
